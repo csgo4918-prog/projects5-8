@@ -1,0 +1,58 @@
+body {
+  background-color: #f5f6fa;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+.todo-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.task-card.completed {
+  opacity: 0.5;
+  background-color: #f9f9f9;
+}
+.task-card.completed h3 {
+  text-decoration: line-through;
+}
+.badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.high { background: #ff4d4d; }
+.normal { background: #2ed573; }
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed #ccc;
+}
+input, select, button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-add { background: #2ed573; color: white; border: none; }
+.btn-delete { background: #ff4d4d; color: white; border: none; }
