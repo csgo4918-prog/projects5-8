@@ -10,7 +10,7 @@ function App() {
   const [description, setDescription] = useState('');
   const [priority, setPriority] = useState('normal');
 
-  // 1. GET — Загрузка всех задач при старте приложения
+
   useEffect(() => {
     axios.get(API_URL)
       .then((res) => {
@@ -19,7 +19,7 @@ function App() {
       .catch((err) => console.error('Ошибка GET запроса:', err));
   }, []);
 
-  // 2. POST — Создание новой задачи
+
   const handleAddTask = (e) => {
     e.preventDefault();
     if (!title.trim() || !description.trim()) return;
@@ -36,28 +36,28 @@ function App() {
 
     axios.post(API_URL, newTask)
       .then((res) => {
-        setTasks([...tasks, res.data]); // Добавляем созданную задачу в UI
+        setTasks([...tasks, res.data]);
         setTitle('');
         setDescription('');
       })
       .catch((err) => console.error('Ошибка POST запроса:', err));
   };
 
-  // 3. PATCH — Частичное обновление (переключение чекбокса completed)
+ 
   const handleToggleComplete = (id, currentStatus) => {
     axios.patch(`${API_URL}/${id}`, { completed: !currentStatus })
       .then((res) => {
-        // Обновляем измененную задачу в стейте
+        
         setTasks(tasks.map(task => task.id === id ? res.data : task));
       })
       .catch((err) => console.error('Ошибка PATCH запроса:', err));
   };
 
-  // 4. DELETE — Удаление задачи с сервера
+
   const handleDeleteTask = (id) => {
     axios.delete(`${API_URL}/${id}`)
       .then(() => {
-        // Удаляем из UI
+ 
         setTasks(tasks.filter(task => task.id !== id));
       })
       .catch((err) => console.error('Ошибка DELETE запроса:', err));
@@ -67,7 +67,7 @@ function App() {
     <div className="todo-container">
       <h2>My ToDo List (Axios + json-server)</h2>
 
-      {/* Список задач */}
+
       <div className="task-list">
         {tasks.map((task) => (
           <div key={task.id} className={`task-card ${task.completed ? 'completed' : ''}`}>
@@ -88,7 +88,7 @@ function App() {
         ))}
       </div>
 
-      {/* Форма создания */}
+
       <form onSubmit={handleAddTask}>
         <h3>Добавить задачу</h3>
         <input 
